@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Підключення...</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0e0e0e;
+    font-family: sans-serif;
+    overflow: hidden;
+  }
+
+  .loader {
+    width: 120px;
+    height: 120px;
+    border: 12px solid #444;
+    border-top: 12px solid #00ffea;
+    border-radius: 50%;
+    animation: spin 1.5s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .text {
+    position: absolute;
+    top: 70%;
+    color: #00ffea;
+    font-size: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="loader"></div>
+<div class="text">Підключення...</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+  const audio = new Audio();
+
+  // Вбудований звук детонації
+  socket.on("detonate", () => {
+    const builtIn = new Audio("/sounds/builtin_detonate.mp3");
+    builtIn.play();
+  });
+
+  // Кастомний звук
+  socket.on("play-sound", (file) => {
+    audio.src = file;
+    audio.play();
+  });
+</script>
+
+</body>
+</html>
